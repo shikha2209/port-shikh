@@ -52,7 +52,7 @@ const PROJECTS = [
 
 export function Projects() {
   return (
-    <section id="projects" className="py-24 px-6 max-w-7xl mx-auto relative z-10">
+    <section id="projects" className="py-10 md:py-14 px-6 max-w-7xl mx-auto relative z-10">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}

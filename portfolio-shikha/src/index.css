@@ -32,11 +32,12 @@
 
 :root {
   /* Ultra-premium dark SaaS theme */
-  --background: 240 10% 4%;
-  --foreground: 0 0% 98%;
-  
-  --card: 240 10% 6%;
-  --card-foreground: 0 0% 98%;
+  --background: 222 47% 7%;
+--foreground: 210 40% 98%;
+
+--card: 222 35% 12%;
+--card-foreground: 210 40% 98%;
+
   
   --primary: 221 100% 55%; /* Electric Blue */
   --primary-foreground: 0 0% 100%;
@@ -47,11 +48,11 @@
   --accent: 43 96% 56%; /* Gold/Amber */
   --accent-foreground: 240 10% 4%;
   
-  --muted: 240 10% 12%;
-  --muted-foreground: 240 5% 65%;
-  
-  --border: 240 10% 12%;
-  --input: 240 10% 12%;
+  --muted: 222 30% 16%;
+--muted-foreground: 215 20% 70%;
+
+--border: 222 25% 20%;
+--input: 222 30% 16%;
   --ring: 221 100% 55%;
   
   --destructive: 0 84% 60%;
@@ -81,11 +82,11 @@
   }
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 96px;
+    scroll-padding-top: 76px;
   }
 
   section[id] {
-    scroll-margin-top: 96px;
+    scroll-margin-top: 0;
   }
 }
 
@@ -117,4 +118,150 @@
 
 .animation-delay-4000 {
   animation-delay: 4s;
+}
+
+/* Fixed navbar offset */
+
+main section[id] {
+  scroll-margin-top: 0;
+}
+
+@media (max-width: 767px) {
+  main section[id]:not(#hero) {
+    scroll-margin-top: 72px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+/* ========================================
+   PREMIUM PORTFOLIO BACKGROUND
+======================================== */
+
+.portfolio-background {
+  position: relative;
+  isolation: isolate;
+
+  background:
+    radial-gradient(
+      ellipse at 0% 10%,
+      rgba(37, 99, 235, 0.14),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 100% 35%,
+      rgba(124, 58, 237, 0.12),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 0% 65%,
+      rgba(14, 165, 233, 0.09),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 100% 90%,
+      rgba(124, 58, 237, 0.13),
+      transparent 45%
+    ),
+    linear-gradient(
+      160deg,
+      #0c1425 0%,
+      #0b1020 30%,
+      #111127 60%,
+      #0c1425 100%
+    );
+}
+
+/* Subtle grid texture */
+
+.portfolio-background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px
+    );
+
+  background-size: 64px 64px;
+}
+
+/* Premium glass cards */
+
+.portfolio-background .glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.065),
+    rgba(255, 255, 255, 0.025)
+  );
+
+  border: 1px solid rgba(148, 163, 184, 0.14);
+
+  backdrop-filter: blur(16px);
+
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+}
+
+/* Glass card hover */
+
+.portfolio-background .glass-panel:hover {
+  border-color: rgba(99, 102, 241, 0.3);
+}
+
+/* Responsive background */
+
+@media (max-width: 767px) {
+  .portfolio-background::before {
+    background-size: 40px 40px;
+  }
+}
+/* Portfolio Chatbot */
+
+.portfolio-chatbot {
+  color-scheme: dark;
+}
+
+.chat-messages {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(99, 102, 241, 0.35) transparent;
+  overscroll-behavior: contain;
+}
+
+.chat-messages::-webkit-scrollbar {
+  width: 5px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.35);
+  border-radius: 20px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.65);
+}
+
+@media (max-width: 640px) {
+  .portfolio-chatbot {
+    border-radius: 20px;
+  }
 }
